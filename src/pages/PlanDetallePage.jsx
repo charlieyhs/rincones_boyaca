@@ -15,7 +15,7 @@ import { colorCategoria } from "../utils/mapsUtil";
 
 const urlWhatsApp = (numero, titulo) =>
   `https://wa.me/${numero}?text=${encodeURIComponent(
-    `Hola, me interesa el plan "${titulo}" que vi en Rincones Boyacá.`
+    `Hola, me interesa el plan "${titulo}" que vi en Occimaps.`
   )}`;
 
 const Seccion = ({ titulo, children }) => (
@@ -85,7 +85,7 @@ const PlanDetallePage = () => {
 
   return (
     <div className="pagina">
-      <title>{`${plan.titulo} | Rincones Boyacá`}</title>
+      <title>{`${plan.titulo} | Occimaps`}</title>
 
       <Button component={Link} to="/planes" startIcon={<ArrowBack />} color="success" sx={{ mb: 2 }}>
         Todos los planes

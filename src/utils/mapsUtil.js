@@ -2,13 +2,13 @@ import L from 'leaflet';
 import styles from "../components/maps/mapa.module.css";
 
 export const colors = {
-  HISTORICO: '#3b82f6',
-  MONUMENTO: '#ef4444',
-  COLONIAL: '#10b981',
-  NATURAL: '#f59e0b'
+  HISTORICO: '#0096c7',
+  MONUMENTO: '#ff5e5b',
+  COLONIAL: '#00a878',
+  NATURAL: '#ffb400'
 };
 
-export const COLOR_DEFECTO = '#6366f1';
+export const COLOR_DEFECTO = '#8e44ad';
 
 export function colorCategoria(categoria) {
   return colors[categoria] || COLOR_DEFECTO;

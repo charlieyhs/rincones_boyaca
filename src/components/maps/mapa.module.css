@@ -108,8 +108,8 @@
 
 .searchInput:focus {
   outline: none;
-  border-color: var(--verde-boyaca);
-  box-shadow: 0 4px 16px rgba(11, 102, 35, 0.15);
+  border-color: var(--esmeralda);
+  box-shadow: 0 4px 16px rgba(0, 155, 119, 0.15);
   transform: translateY(-1px);
 }
 
@@ -203,7 +203,7 @@
   left: 50%;
   width: 0;
   height: 2px;
-  background: var(--verde-boyaca);
+  background: var(--esmeralda);
   transform: translateX(-50%);
   transition: width var(--transition-normal);
 }
@@ -213,10 +213,10 @@
 }
 
 .map_button.active {
-  background: linear-gradient(135deg, var(--verde-boyaca) 0%, var(--verde-boyaca-light) 100%);
+  background: linear-gradient(135deg, var(--esmeralda) 0%, var(--esmeralda-claro) 100%);
   color: white;
   border-color: transparent;
-  box-shadow: 0 4px 16px rgba(11, 102, 35, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 155, 119, 0.4);
   transform: translateY(-2px);
 }
 
@@ -374,12 +374,12 @@
 .popupPrice {
   font-size: 14px;
   font-weight: 600;
-  color: #059669;
+  color: var(--coral-oscuro);
 }
 
 .popup_button {
   width: 100%;
-  background: linear-gradient(135deg, #0b6623 0%, #0d7d2d 100%);
+  background: linear-gradient(135deg, var(--esmeralda-oscuro) 0%, #00849a 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -388,7 +388,7 @@
   font-size: 13px;
   font-weight: 600;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 8px rgba(11, 102, 35, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 155, 119, 0.3);
   position: relative;
   overflow: hidden;
   white-space: nowrap;
@@ -413,9 +413,9 @@
 }
 
 .popup_button:hover {
-  background: linear-gradient(135deg, #094d1b 0%, #0b6623 100%);
+  background: linear-gradient(135deg, var(--esmeralda-profundo) 0%, var(--esmeralda-oscuro) 100%);
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(11, 102, 35, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 155, 119, 0.4);
 }
 
 .popup_button:active {
@@ -470,7 +470,7 @@
 .listCard:hover {
   transform: translateY(-6px) scale(1.01);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-  border-color: var(--verde-boyaca-light);
+  border-color: var(--esmeralda-claro);
 }
 
 .listCardImage {
@@ -549,13 +549,13 @@
 .listCardPrice {
   font-size: 15px;
   font-weight: 600;
-  color: var(--verde-boyaca-light);
+  color: var(--esmeralda-claro);
   display: flex;
   align-items: center;
 }
 
 .listCardButton {
-  background: linear-gradient(135deg, #0b6623 0%, #0d7d2d 100%);
+  background: linear-gradient(135deg, var(--esmeralda-oscuro) 0%, #00849a 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -567,7 +567,7 @@
 }
 
 .listCardButton:hover {
-  background: linear-gradient(135deg, #094d1b 0%, #0b6623 100%);
+  background: linear-gradient(135deg, var(--esmeralda-profundo) 0%, var(--esmeralda-oscuro) 100%);
   transform: translateY(-2px);
 }
 

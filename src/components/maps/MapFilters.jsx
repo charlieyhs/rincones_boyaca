@@ -15,7 +15,7 @@ import {
 } from "@mui/material";
 import { useMapFilters } from "../../hooks/useMapFilters";
 import styles from "./mapa.module.css";
-import { VERDE_BOYACA } from "../../constants";
+import { ESMERALDA_OSCURO } from "../../constants";
 import { useState } from "react";
 import { coloresCategorias } from "../../utils/mapsUtil";
 
@@ -157,7 +157,7 @@ const MapFilters = ({ open, onClose }) => {
           aria-label="Limpiar filtros"
           startIcon={<CleaningServices />}
           variant="outlined"
-          sx={{borderColor: VERDE_BOYACA, color: VERDE_BOYACA}}>
+          sx={{borderColor: ESMERALDA_OSCURO, color: ESMERALDA_OSCURO}}>
             Limpiar
         </Button>
       </div>

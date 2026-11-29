@@ -19,7 +19,7 @@ const SitioDetallePage = () => {
 
   return (
     <div className="pagina">
-      <title>{`${sitio.nombre} | Rincones Boyacá`}</title>
+      <title>{`${sitio.nombre} | Occimaps`}</title>
 
       <Button component={Link} to="/" startIcon={<ArrowBack />} color="success" sx={{ mb: 2 }}>
         Volver al mapa
@@ -29,7 +29,7 @@ const SitioDetallePage = () => {
       <Paper
         sx={{
           p: { xs: 2, sm: 4 }, borderRadius: 3, color: "#fff",
-          background: "linear-gradient(145deg, #0a2a1d 0%, #143b2b 100%)",
+          background: "linear-gradient(145deg, #003d2e 0%, #006b5a 100%)",
           border: `1px solid ${color}40`,
         }}
       >

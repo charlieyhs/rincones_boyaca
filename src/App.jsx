@@ -6,6 +6,7 @@ import PlanDetallePage from "./pages/PlanDetallePage";
 import SitioDetallePage from "./pages/SitioDetallePage";
 import NoEncontradoPage from "./pages/NoEncontradoPage";
 import Footer from "./components/layout/Footer";
+import AcercaDe from "./components/layout/AcercaDe";
 import './app.css'
 
 /** Al cambiar de página, vuelve al inicio del scroll. */
@@ -22,13 +23,14 @@ function App() {
     <div className="app">
       <ScrollArriba />
       <header className="app-header">
-        <Link to="/" className="app-header-titulo">Rincones Boyacá</Link>
+        <Link to="/" className="app-header-titulo">Occimaps</Link>
         <p className="app-header-subtitulo">
           Descubre la belleza de nuestros paisajes
         </p>
         <nav className="app-nav" aria-label="Secciones">
           <NavLink to="/" end>Explorar mapa</NavLink>
           <NavLink to="/planes">Planes turísticos</NavLink>
+          <AcercaDe />
         </nav>
       </header>
 

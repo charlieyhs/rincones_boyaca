@@ -44,7 +44,7 @@ const DialogInfoSitio = ({ sitio, open, onClose, onVerEnMapa }) => {
       slotProps={{
         paper: {
           sx: {
-            background: "linear-gradient(145deg, #0a2a1d 0%, #143b2b 100%)",
+            background: "linear-gradient(145deg, #003d2e 0%, #006b5a 100%)",
             color: "#fff",
             borderRadius: 3,
             border: `1px solid ${color}40`,

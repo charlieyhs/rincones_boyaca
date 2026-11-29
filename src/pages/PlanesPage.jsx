@@ -6,7 +6,7 @@ const planes = listarPlanes();
 
 const PlanesPage = () => (
   <div className="pagina">
-    <title>Planes turísticos | Rincones Boyacá</title>
+    <title>Planes turísticos | Occimaps</title>
     <Typography variant="h4" component="h1" sx={{ fontWeight: "bold", color: "success.main" }}>
       Planes turísticos
     </Typography>

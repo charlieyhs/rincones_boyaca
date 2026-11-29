@@ -1,6 +1,14 @@
 :root {
-  --verde-boyaca: #1b5e20;
-  --verde-boyaca-light: #2e7d32;
+  /* Paleta Occimaps: esmeralda, agua caribe, sol y atardecer */
+  --esmeralda: #009b77;
+  --esmeralda-claro: #00b894;
+  --esmeralda-oscuro: #00694f;
+  --esmeralda-profundo: #003d2e;
+  --turquesa: #00b4c8;
+  --sol: #ffc233;
+  --coral: #ff5e5b;
+  --coral-oscuro: #e63e36;
+  --arena: #fff6e5;
   --blanco: #f5f5f5;
   --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -18,7 +26,7 @@ body {
 
 .app {
   min-height: 100vh;
-  background: linear-gradient(135deg, #e8f5e9 0%, #b2dfdb 50%, #c8e6c9 100%);
+  background: linear-gradient(135deg, var(--arena) 0%, #e0f7f4 50%, #ffefd6 100%);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -26,7 +34,9 @@ body {
 }
 
 .app-header {
-  background: linear-gradient(135deg, var(--verde-boyaca) 0%, var(--verde-boyaca-light) 100%);
+  background: linear-gradient(120deg, var(--esmeralda-profundo) 0%, var(--esmeralda) 55%, var(--turquesa) 100%);
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(90deg, var(--sol), var(--coral)) 1;
   color: var(--blanco);
   padding: 1.5rem 2rem;
   font-size: 2rem;
@@ -58,7 +68,11 @@ body {
   flex-wrap: wrap;
 }
 
-.app-nav a {
+.app-nav a,
+.app-nav-boton {
+  font-family: inherit;
+  background: transparent;
+  cursor: pointer;
   color: var(--blanco);
   text-decoration: none;
   font-size: 0.95rem;
@@ -69,13 +83,26 @@ body {
   transition: var(--transition-smooth);
 }
 
-.app-nav a:hover {
+.acerca-de-intro {
+  margin: 0 0 0.8rem;
+}
+
+.acerca-de-lista {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.app-nav a:hover,
+.app-nav-boton:hover {
   background: rgba(255, 255, 255, 0.15);
 }
 
 .app-nav a.active {
-  background: var(--blanco);
-  color: var(--verde-boyaca);
+  background: var(--sol);
+  border-color: var(--sol);
+  color: var(--esmeralda-profundo);
 }
 
 .pagina {
@@ -104,7 +131,7 @@ body {
 
 /* ---------- Footer ---------- */
 .app-footer {
-  background: linear-gradient(135deg, var(--verde-boyaca) 0%, #14451a 100%);
+  background: linear-gradient(135deg, var(--esmeralda-profundo) 0%, #002219 100%);
   color: var(--blanco);
   position: relative;
   z-index: 1;
@@ -232,7 +259,7 @@ body {
 }
 
 .leaflet-popup-content strong {
-  color: var(--verde-boyaca);
+  color: var(--esmeralda);
   font-size: 1.1rem;
 }
 
@@ -244,7 +271,7 @@ body {
   border-radius: 8px !important;
   border: none !important;
   background: white !important;
-  color: var(--verde-boyaca) !important;
+  color: var(--esmeralda) !important;
   font-weight: bold !important;
   transition: var(--transition-smooth) !important;
 }
@@ -257,7 +284,7 @@ body {
 }
 
 .leaflet-control-zoom a:hover {
-  background: var(--verde-boyaca-light) !important;
+  background: var(--esmeralda-claro) !important;
   color: white !important;
   transform: scale(1.1);
 }
