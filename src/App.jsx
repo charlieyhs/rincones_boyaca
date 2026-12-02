@@ -4,6 +4,8 @@ import Mapa from "./components/maps/Mapa"
 import PlanesPage from "./pages/PlanesPage";
 import PlanDetallePage from "./pages/PlanDetallePage";
 import SitioDetallePage from "./pages/SitioDetallePage";
+import MunicipiosPage from "./pages/MunicipiosPage";
+import MunicipioPage from "./pages/MunicipioPage";
 import NoEncontradoPage from "./pages/NoEncontradoPage";
 import Footer from "./components/layout/Footer";
 import AcercaDe from "./components/layout/AcercaDe";
@@ -25,10 +27,11 @@ function App() {
       <header className="app-header">
         <Link to="/" className="app-header-titulo">Occimaps</Link>
         <p className="app-header-subtitulo">
-          Descubre la belleza de nuestros paisajes
+          Descubre los rincones del occidente de Boyacá
         </p>
         <nav className="app-nav" aria-label="Secciones">
           <NavLink to="/" end>Explorar mapa</NavLink>
+          <NavLink to="/municipios">Municipios</NavLink>
           <NavLink to="/planes">Planes turísticos</NavLink>
           <AcercaDe />
         </nav>
@@ -40,6 +43,8 @@ function App() {
           <Route path="/planes" element={<PlanesPage />} />
           <Route path="/planes/:slug" element={<PlanDetallePage />} />
           <Route path="/sitios/:id" element={<SitioDetallePage />} />
+          <Route path="/municipios" element={<MunicipiosPage />} />
+          <Route path="/municipios/:slug" element={<MunicipioPage />} />
           <Route path="*" element={<NoEncontradoPage />} />
         </Routes>
       </main>

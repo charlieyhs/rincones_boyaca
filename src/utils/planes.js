@@ -1,10 +1,10 @@
-import { sitiosTuristicos } from '../data/sitios';
 import { empresas, planes } from '../data/planes';
+import { obtenerLugar } from './lugares';
 
-const sitiosPorId = new Map(sitiosTuristicos.map((s) => [s.id, s]));
 const empresasPorId = new Map(empresas.map((e) => [e.id, e]));
 
-export const obtenerSitio = (id) => sitiosPorId.get(id) ?? null;
+export { obtenerLugar as obtenerSitio };
+export { distanciaKm } from './geo';
 
 /** Plan con su empresa y cada parada resuelta a su sitio (las paradas sin sitio se omiten). */
 export function obtenerPlan(slug) {
@@ -14,7 +14,7 @@ export function obtenerPlan(slug) {
     ...plan,
     empresa: empresasPorId.get(plan.empresaId) ?? null,
     paradas: plan.paradas
-      .map((p) => ({ ...p, sitio: sitiosPorId.get(p.sitioId) }))
+      .map((p) => ({ ...p, sitio: obtenerLugar(p.sitioId) }))
       .filter((p) => p.sitio),
   };
 }
@@ -48,15 +48,6 @@ export function formatearPrecio({ valor, moneda, unidad }) {
 
 export const textoDuracion = (dias) => (dias === 1 ? '1 día' : `${dias} días`);
 
-/** Distancia en línea recta entre dos coordenadas [lat, lng], en km. */
-export function distanciaKm([lat1, lng1], [lat2, lng2]) {
-  const rad = (g) => (g * Math.PI) / 180;
-  const dLat = rad(lat2 - lat1);
-  const dLng = rad(lng2 - lng1);
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
 /** Ruta en Google Maps que pasa por todas las paradas en orden. */
 export function urlRutaGoogleMaps(paradas) {
   const puntos = paradas.map((p) => p.sitio.coords.join(','));
@@ -66,4 +57,9 @@ export function urlRutaGoogleMaps(paradas) {
   const params = new URLSearchParams({ api: '1', destination: destino, travelmode: 'driving' });
   if (intermedios.length > 0) params.set('waypoints', intermedios.join('|'));
   return `https://www.google.com/maps/dir/?${params}`;
+}
+
+/** Planes con al menos una parada en el municipio. */
+export function planesEnMunicipio(slug) {
+  return listarPlanes().filter((p) => p.paradas.some((parada) => parada.sitio.municipio === slug));
 }

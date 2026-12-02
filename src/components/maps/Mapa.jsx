@@ -14,7 +14,7 @@ function MapaCore() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const { sitiosFiltrados } = useMapFilters();
+  const { sitiosFiltrados, municipiosVisibles } = useMapFilters();
 
   const [openInfoSitio, setOpenInfoSitio] = useState(false);
   const [sitio, setSitio] = useState(null);
@@ -61,7 +61,7 @@ function MapaCore() {
 
         {/* Contador */}
         <p className={styles.resultsCount}>
-          {sitiosFiltrados.length} sitios encontrados
+          {sitiosFiltrados.length} lugares encontrados
         </p>
 
         {/* Switch vista */}
@@ -94,7 +94,12 @@ function MapaCore() {
 
       {/* Mapa o lista */}
       {viewMode === "map" ? (
-        <MapView sitios={sitiosFiltrados} onOpenInfo={handleOpenInfoSitio} enfoque={enfoque} />
+        <MapView
+          sitios={sitiosFiltrados}
+          municipios={municipiosVisibles}
+          onOpenInfo={handleOpenInfoSitio}
+          enfoque={enfoque}
+        />
       ) : (
         <CartasLugares 
           openFilters={openFilters} 

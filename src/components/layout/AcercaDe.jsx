@@ -10,11 +10,15 @@ import {
 const FUNCIONES = [
   {
     titulo: "Explorar mapa",
-    texto: "Encuentra sitios turísticos de Boyacá en un mapa interactivo y filtra por lo que te interesa.",
+    texto: "Encuentra sitios turísticos del occidente de Boyacá en un mapa interactivo y filtra por lo que te interesa.",
   },
   {
-    titulo: "Información de cada sitio",
-    texto: "Consulta la descripción de cada lugar y cómo llegar desde donde estás.",
+    titulo: "Fichas por municipio",
+    texto: "Elige un municipio y mira sus atractivos, actividades, restaurantes, alojamientos, planes y distancias.",
+  },
+  {
+    titulo: "Ficha de cada lugar",
+    texto: "Consulta la descripción, qué hay cerca y cómo llegar desde donde estás.",
   },
   {
     titulo: "Planes turísticos",
@@ -44,8 +48,8 @@ const AcercaDe = () => {
         </DialogTitle>
         <DialogContent>
           <p className="acerca-de-intro">
-            Es una guía para descubrir los paisajes y rincones turísticos de
-            Boyacá, Colombia, y planear tu visita.
+            Es una guía para descubrir los paisajes y rincones turísticos del
+            occidente de Boyacá, Colombia, y planear tu visita.
           </p>
           <ul className="acerca-de-lista">
             {FUNCIONES.map(({ titulo, texto }) => (

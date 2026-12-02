@@ -2,6 +2,8 @@ import styles from './mapa.module.css'
 import { colorCategoria } from '../../utils/mapsUtil';
 import { truncar } from '../../utils/texto';
 import { MonetizationOn, PushPin, Star, Warning } from '@mui/icons-material';
+import IconoTipo from '../lugares/IconoTipo';
+import { tipoDe } from '../../utils/lugares';
 
 const CartasLugares = ({openFilters, sitiosFiltrados, handleOpenInfoSitio}) => {
 
@@ -20,12 +22,24 @@ const CartasLugares = ({openFilters, sitiosFiltrados, handleOpenInfoSitio}) => {
               className={styles.listCard}
               onClick={() => handleOpenInfoSitio(sitio)}
             >
-              <img 
-                src={sitio.imagen} 
-                alt={sitio.nombre}
-                className={styles.listCardImage}
-                loading="lazy" // Mejorar performance en móviles
-              />
+              {sitio.imagen ? (
+                <img
+                  src={sitio.imagen}
+                  alt={sitio.nombre}
+                  className={styles.listCardImage}
+                  loading="lazy" // Mejorar performance en móviles
+                />
+              ) : (
+                <div
+                  className={styles.listCardImage}
+                  style={{
+                    height: 90, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    background: colorCategoria(sitio.categoria), color: '#fff',
+                  }}
+                >
+                  <IconoTipo tipo={tipoDe(sitio)} sx={{ fontSize: 40 }} />
+                </div>
+              )}
               <div className={styles.listCardContent}>
                 <div className={styles.listCardHeader}>
                   <span 
@@ -34,10 +48,14 @@ const CartasLugares = ({openFilters, sitiosFiltrados, handleOpenInfoSitio}) => {
                   >
                     {sitio.categoria}
                   </span>
-                  <div className={styles.listCardRating}>
-                    <Star sx={{color: 'rgb(234, 179, 8)'}}/> {sitio.calificacion}
-                    <span className={styles.ratingCount}>({sitio.resenas})</span>
-                  </div>
+                  {sitio.calificacion !== undefined ? (
+                    <div className={styles.listCardRating}>
+                      <Star sx={{color: 'rgb(234, 179, 8)'}}/> {sitio.calificacion}
+                      <span className={styles.ratingCount}>({sitio.resenas})</span>
+                    </div>
+                  ) : sitio.demo && (
+                    <span className={styles.ratingCount}>Ejemplo</span>
+                  )}
                 </div>
                 <h3 className={styles.listCardTitle}>{sitio.nombre}</h3>
                 <p className={styles.listCardLocation}>

@@ -1,6 +1,8 @@
 export const sitiosTuristicos = [
   {
     id: '1',
+    tipo: 'ATRACTIVO',
+    municipio: 'otanche',
     nombre: 'Santa Bárbara',
     imagen: 'https://raw.githubusercontent.com/charlieyhs/rincones_boyaca_imagenes/main/lugares/santa_barbara.avif',
     descripcion: 'Encantador pueblo colonial ubicado en las montañas de Boyacá, conocido por su arquitectura bien conservada y sus calles empedradas. Un destino perfecto para quienes buscan conectarse con la historia y la naturaleza.',
@@ -26,6 +28,8 @@ export const sitiosTuristicos = [
   },
   {
     id: '2',
+    tipo: 'ATRACTIVO',
+    municipio: 'otanche',
     nombre: 'Otanche',
     categoria: 'NATURAL',
     imagen: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&auto=format&fit=crop&q=60',
@@ -51,10 +55,12 @@ export const sitiosTuristicos = [
   },
   {
     id: '3',
+    tipo: 'ATRACTIVO',
+    municipio: 'otanche',
     nombre: 'San Martín',
     categoria: 'COLONIAL',
     imagen: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&auto=format&fit=crop&q=60',
-    descripcion: 'Pueblo lleno de tradiciones culturales y festividades únicas. Conoce la rica historia y las costumbres ancestrales de esta región boyacense.',
+    descripcion: 'Pueblo lleno de tradiciones culturales y festividades únicas. Conoce la rica historia y las costumbres ancestrales del occidente boyacense.',
     ubicacion: 'San Martín, Boyacá',
     horario: 'Miércoles a Domingo: 9:00 AM - 5:00 PM',
     precio: '$10.000 COP por persona',
@@ -77,10 +83,12 @@ export const sitiosTuristicos = [
   },
   {
     id: '4',
+    tipo: 'ATRACTIVO',
+    municipio: 'san-pablo-de-borbur',
     nombre: 'Coscuez',
     categoria: 'MONUMENTO',
     imagen: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&auto=format&fit=crop&q=60',
-    descripcion: 'Famosa por sus impresionantes miradores naturales que ofrecen vistas panorámicas de los valles y montañas de Boyacá. Un destino imperdible para los amantes de los paisajes.',
+    descripcion: 'Famosa por sus impresionantes miradores naturales que ofrecen vistas panorámicas de los valles y montañas del occidente de Boyacá. Un destino imperdible para los amantes de los paisajes.',
     ubicacion: 'Coscuez, Boyacá',
     horario: 'Todos los días: 6:00 AM - 7:00 PM',
     precio: '$8.000 COP por persona',

@@ -7,8 +7,9 @@ import {
   Checkbox, 
   FormControlLabel, 
   FormGroup,
-  InputAdornment, 
-  TextField, 
+  InputAdornment,
+  MenuItem,
+  TextField,
   Typography,
   useTheme,
   useMediaQuery
@@ -18,12 +19,16 @@ import styles from "./mapa.module.css";
 import { ESMERALDA_OSCURO } from "../../constants";
 import { useState } from "react";
 import { coloresCategorias } from "../../utils/mapsUtil";
+import { listarMunicipios } from "../../utils/lugares";
+
+const municipiosOrdenados = [...listarMunicipios()].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 
 const MapFilters = ({ open, onClose }) => {
 
-  const {aplicarFiltros, limpiarFiltros} = useMapFilters();
+  const {aplicarFiltros, limpiarFiltros, filtroMunicipio} = useMapFilters();
   const [textoBusqueda, setTextoBusqueda] = useState('');
   const [categorias, setCategorias] = useState([]);
+  const [municipio, setMunicipio] = useState(filtroMunicipio);
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -39,7 +44,8 @@ const MapFilters = ({ open, onClose }) => {
   const handleAplicarFiltros = () => {
     const filtros = {
       textoBusqueda,
-      categorias
+      categorias,
+      municipio,
     };
     aplicarFiltros(filtros);
     if (isMobile) {
@@ -50,6 +56,7 @@ const MapFilters = ({ open, onClose }) => {
   const handleLimpiarFiltros = () => {
     setTextoBusqueda('');
     setCategorias([]);
+    setMunicipio('');
     limpiarFiltros();
   };
 
@@ -60,7 +67,7 @@ const MapFilters = ({ open, onClose }) => {
         {/* Buscador */}
         <TextField
           className={styles.searchInput}
-          placeholder="Buscar sitios turísticos..."
+          placeholder="Buscar lugares..."
           value={textoBusqueda}
           color="success"
           onChange={(e) => setTextoBusqueda(e.target.value)}
@@ -81,8 +88,24 @@ const MapFilters = ({ open, onClose }) => {
           }}
         />
 
+        {/* Municipio */}
+        <TextField
+          select
+          label="Municipio"
+          size="small"
+          color="success"
+          value={municipio}
+          onChange={(e) => setMunicipio(e.target.value)}
+          sx={{ mb: '8px' }}
+        >
+          <MenuItem value="">Todos los municipios</MenuItem>
+          {municipiosOrdenados.map((m) => (
+            <MenuItem key={m.slug} value={m.slug}>{m.nombre}</MenuItem>
+          ))}
+        </TextField>
+
         {/* Categorias */}
-        <Accordion 
+        <Accordion
           elevation={0}
           square
           disableGutters

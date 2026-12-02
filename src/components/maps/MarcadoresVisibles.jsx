@@ -2,15 +2,17 @@ import { useEffect } from "react";
 import L from 'leaflet';
 import { useMap } from "react-leaflet";
 
-const MarcadoresVisibles = ({ sitios }) => {
+/** Encuadra los lugares y municipios visibles cada vez que cambian los filtros. */
+const MarcadoresVisibles = ({ sitios, municipios = [] }) => {
   const map = useMap();
-  
+
   useEffect(() => {
-    if (sitios.length > 0) {
-      const bounds = L.latLngBounds(sitios.map(s => s.coords));
-      map.fitBounds(bounds, { padding: [50, 50] });
+    const coords = [...sitios, ...municipios].map((s) => s.coords);
+    if (coords.length > 0) {
+      const bounds = L.latLngBounds(coords);
+      map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
     }
-  }, [sitios, map]);
+  }, [sitios, municipios, map]);
   
   return null;
 };

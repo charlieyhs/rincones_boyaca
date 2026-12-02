@@ -1,7 +1,8 @@
 import { MapContainer, TileLayer, Marker, Popup, ZoomControl } from 'react-leaflet';
-import { colorMarcadorPosicion, marcadorPosicionActual } from '../../utils/mapsUtil';
+import { colorMarcadorPosicion, marcadorMunicipio, marcadorPosicionActual } from '../../utils/mapsUtil';
 import MarcadoresVisibles from './MarcadoresVisibles';
 import PopupCard from './PopupCard';
+import PopupMunicipio from './PopupMunicipio';
 import styles from './mapa.module.css';
 import MapFooter from './MapFooter';
 import { useState } from 'react';
@@ -24,7 +25,7 @@ const TILE_STYLES = {
   }
 };
 
-const MapView = ({ sitios, onOpenInfo, enfoque }) => {
+const MapView = ({ sitios, municipios = [], onOpenInfo, enfoque }) => {
   const [userLocation, setUserLocation] = useState(null);
   const [mapStyle, setMapStyle] = useState('satellite');
   const theme = useTheme();
@@ -43,8 +44,21 @@ const MapView = ({ sitios, onOpenInfo, enfoque }) => {
       >
         <TileLayer {...TILE_STYLES[mapStyle]} />
         <ZoomControl position="topright" />
-        <MarcadoresVisibles sitios={sitios} />
+        <MarcadoresVisibles sitios={sitios} municipios={municipios} />
         {enfoque && <EnfocarSitio enfoque={enfoque} />}
+
+        {municipios.map((municipio) => (
+          <Marker
+            key={`municipio-${municipio.slug}`}
+            position={municipio.coords}
+            icon={marcadorMunicipio(municipio.nombre)}
+            zIndexOffset={-100}
+          >
+            <Popup maxWidth={300} className="custom-popup">
+              <PopupMunicipio municipio={municipio} />
+            </Popup>
+          </Marker>
+        ))}
 
         {sitios.map((sitio) => (
           <Marker

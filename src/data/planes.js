@@ -14,7 +14,7 @@ export const empresas = [
   {
     id: 'e2',
     nombre: 'Raíces Boyacenses Tours (ejemplo)',
-    descripcion: 'Operador de ejemplo enfocado en patrimonio, cultura y gastronomía de los pueblos boyacenses.',
+    descripcion: 'Operador de ejemplo enfocado en patrimonio, cultura y gastronomía de los pueblos del occidente de Boyacá.',
     rnt: null,
     whatsapp: null,
     verificada: false,
@@ -24,7 +24,7 @@ export const empresas = [
 
 /**
  * Un plan es una lista ordenada de paradas sobre sitios del catálogo
- * (`sitioId` apunta a `sitiosTuristicos`). El orden del arreglo es el
+ * (`sitioId` apunta a un lugar de utils/lugares.js). El orden del arreglo es el
  * orden del recorrido; `dia` agrupa las paradas del itinerario.
  */
 export const planes = [

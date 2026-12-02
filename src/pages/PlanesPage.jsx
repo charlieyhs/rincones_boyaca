@@ -11,7 +11,7 @@ const PlanesPage = () => (
       Planes turísticos
     </Typography>
     <Typography sx={{ mt: 1, mb: 2 }}>
-      Recorridos armados por operadores locales, con itinerario, ruta y la historia de cada sitio.
+      Recorridos por el occidente de Boyacá armados por operadores locales, con itinerario, ruta y la historia de cada sitio.
     </Typography>
     {planes.some((p) => p.demo) && (
       <Alert severity="info" sx={{ mb: 3 }}>

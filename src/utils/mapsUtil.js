@@ -5,7 +5,10 @@ export const colors = {
   HISTORICO: '#0096c7',
   MONUMENTO: '#ff5e5b',
   COLONIAL: '#00a878',
-  NATURAL: '#ffb400'
+  NATURAL: '#ffb400',
+  ACTIVIDAD: '#d6336c',
+  RESTAURANTE: '#e8590c',
+  ALOJAMIENTO: '#5c3bd6',
 };
 
 export const COLOR_DEFECTO = '#8e44ad';
@@ -98,5 +101,16 @@ export function marcadorPosicionActual() {
     className: 'user-location-icon',
     iconSize: [50, 50],
     iconAnchor: [25, 25],
+  });
+}
+
+/** Etiqueta con el nombre del municipio, para ubicar los cascos urbanos en el mapa. */
+export function marcadorMunicipio(nombre) {
+  return new L.DivIcon({
+    html: `<div class="marcador-municipio"><span class="marcador-municipio-punto"></span>${nombre}</div>`,
+    className: 'marcador-municipio-wrapper',
+    iconSize: null,
+    iconAnchor: [9, 12],
+    popupAnchor: [0, -12],
   });
 }
