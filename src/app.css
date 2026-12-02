@@ -365,14 +365,30 @@ body {
 .marcador-municipio-wrapper {
   background: none;
   border: none;
+  overflow: visible;
+}
+
+/* El ícono mide 0x0 y su origen es el casco urbano: el punto se centra ahí
+   y el nombre cuelga debajo, centrado. */
+.marcador-municipio-wrapper .marcador-municipio-punto {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--esmeralda-profundo);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .marcador-municipio {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   white-space: nowrap;
-  padding: 3px 10px 3px 4px;
+  padding: 2px 10px;
   border-radius: 999px;
   background: var(--esmeralda-profundo);
   color: #fff;
@@ -382,9 +398,52 @@ body {
   cursor: pointer;
 }
 
+.marcador-municipio--derecha {
+  top: -12px;
+  left: 9px;
+  transform: none;
+}
+
+.marcador-municipio--izquierda {
+  top: -12px;
+  left: -9px;
+  transform: translateX(-100%);
+}
+
 .marcador-municipio-punto {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--sol);
+}
+
+/* ---------- Burbuja de lugares agrupados ---------- */
+.marcador-grupo-wrapper {
+  background: none;
+  border: none;
+}
+
+.marcador-grupo {
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.marcador-grupo:hover {
+  transform: scale(1.1);
+}
+
+.marcador-grupo span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--esmeralda-profundo);
+  color: #fff;
+  font: 800 15px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  border: 2px solid #fff;
 }

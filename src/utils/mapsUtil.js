@@ -104,13 +104,46 @@ export function marcadorPosicionActual() {
   });
 }
 
-/** Etiqueta con el nombre del municipio, para ubicar los cascos urbanos en el mapa. */
-export function marcadorMunicipio(nombre) {
+/**
+ * Etiqueta con el nombre del municipio. El punto marca el casco urbano y el
+ * nombre queda debajo, para que los pines (que apuntan hacia abajo) no lo tapen.
+ */
+export function marcadorMunicipio(nombre, posicion = 'abajo') {
+  // posicion: 'abajo' | 'derecha' | 'izquierda', o null para mostrar solo el punto.
+  const etiqueta = posicion
+    ? `<div class="marcador-municipio marcador-municipio--${posicion}">${nombre}</div>`
+    : '';
   return new L.DivIcon({
-    html: `<div class="marcador-municipio"><span class="marcador-municipio-punto"></span>${nombre}</div>`,
+    html: `<span class="marcador-municipio-punto"></span>${etiqueta}`,
     className: 'marcador-municipio-wrapper',
-    iconSize: null,
-    iconAnchor: [9, 12],
-    popupAnchor: [0, -12],
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+    popupAnchor: [0, -6],
+  });
+}
+
+/**
+ * Burbuja con la cantidad de lugares agrupados. El borde se reparte entre los
+ * colores de sus categorías, en proporción a cuántos lugares hay de cada una.
+ */
+export function marcadorGrupo(lugares) {
+  const conteo = new Map();
+  lugares.forEach((l) => conteo.set(l.categoria, (conteo.get(l.categoria) ?? 0) + 1));
+  let acumulado = 0;
+  const tramos = [...conteo].map(([categoria, n]) => {
+    const desde = (acumulado / lugares.length) * 360;
+    acumulado += n;
+    const hasta = (acumulado / lugares.length) * 360;
+    return `${colorCategoria(categoria)} ${desde}deg ${hasta}deg`;
+  });
+  const tamano = lugares.length >= 10 ? 48 : 42;
+
+  return new L.DivIcon({
+    html: `<div class="marcador-grupo" style="width:${tamano}px;height:${tamano}px;background:conic-gradient(${tramos.join(',')})">
+      <span>${lugares.length}</span></div>`,
+    className: 'marcador-grupo-wrapper',
+    iconSize: [tamano, tamano],
+    // Encima del punto, como los pines, para no tapar el nombre del municipio.
+    iconAnchor: [tamano / 2, tamano + 4],
   });
 }

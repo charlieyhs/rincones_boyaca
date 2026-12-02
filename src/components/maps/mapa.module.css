@@ -151,6 +151,60 @@
   animation: slideInDown 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   border-radius: 16px;
 }
+/* El mapa llena exactamente su contenedor. Si fuera más alto (las alturas en vh
+   de app.css), el contenedor lo recorta y Leaflet centra los encuadres en una
+   zona que en parte no se ve. */
+.mapa_wrapper :global(.leaflet-container) {
+  height: 100%;
+}
+
+/* ---------- Leyenda plegable ---------- */
+.leyenda {
+  position: absolute;
+  right: 5px;
+  bottom: 0;
+  padding: 4px;
+  min-width: 130px;
+}
+
+.leyendaBoton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--esmeralda-profundo);
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.leyendaBoton:hover {
+  background: rgba(0, 155, 119, 0.1);
+}
+
+.leyendaLista {
+  list-style: none;
+  margin: 0;
+  padding: 2px 8px 6px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.leyendaLista li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .map_footer {
   position: absolute !important;
   bottom: 10px;
@@ -658,8 +712,10 @@
     height: 36px;
   }
   
-  .glass_panel:first-child {
-    display: none;
+  /* Sobre la fila de botones para no taparlos */
+  .leyenda {
+    right: 0;
+    bottom: 56px;
   }
   .boton_filtros{
     width: 40px;

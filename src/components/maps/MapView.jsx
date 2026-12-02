@@ -1,8 +1,9 @@
 import { MapContainer, TileLayer, Marker, Popup, ZoomControl } from 'react-leaflet';
-import { colorMarcadorPosicion, marcadorMunicipio, marcadorPosicionActual } from '../../utils/mapsUtil';
+import { colorMarcadorPosicion, marcadorPosicionActual } from '../../utils/mapsUtil';
 import MarcadoresVisibles from './MarcadoresVisibles';
 import PopupCard from './PopupCard';
-import PopupMunicipio from './PopupMunicipio';
+import MarcadoresMunicipios from './MarcadoresMunicipios';
+import MarcadoresAgrupados from './MarcadoresAgrupados';
 import styles from './mapa.module.css';
 import MapFooter from './MapFooter';
 import { useState } from 'react';
@@ -47,39 +48,30 @@ const MapView = ({ sitios, municipios = [], onOpenInfo, enfoque }) => {
         <MarcadoresVisibles sitios={sitios} municipios={municipios} />
         {enfoque && <EnfocarSitio enfoque={enfoque} />}
 
-        {municipios.map((municipio) => (
-          <Marker
-            key={`municipio-${municipio.slug}`}
-            position={municipio.coords}
-            icon={marcadorMunicipio(municipio.nombre)}
-            zIndexOffset={-100}
-          >
-            <Popup maxWidth={300} className="custom-popup">
-              <PopupMunicipio municipio={municipio} />
-            </Popup>
-          </Marker>
-        ))}
+        <MarcadoresMunicipios municipios={municipios} lugares={sitios} />
 
-        {sitios.map((sitio) => (
-          <Marker
-            key={sitio.id}
-            position={sitio.coords}
-            icon={colorMarcadorPosicion(sitio.categoria)}
-            eventHandlers={{
-              click: () => {
-                if (ejecutarOpenInfo) {
-                  onOpenInfo(sitio);
-                }
-              },
-            }}
-          >
-            {!ejecutarOpenInfo && (
-              <Popup maxWidth={300} className="custom-popup">
-                <PopupCard sitio={sitio} onOpenInfo={() => onOpenInfo(sitio)} />
-              </Popup>
-            )}
-          </Marker>
-        ))}
+        <MarcadoresAgrupados
+          lugares={sitios}
+          renderMarcador={(sitio) => (
+            <Marker
+              position={sitio.coords}
+              icon={colorMarcadorPosicion(sitio.categoria)}
+              eventHandlers={{
+                click: () => {
+                  if (ejecutarOpenInfo) {
+                    onOpenInfo(sitio);
+                  }
+                },
+              }}
+            >
+              {!ejecutarOpenInfo && (
+                <Popup maxWidth={300} className="custom-popup">
+                  <PopupCard sitio={sitio} onOpenInfo={() => onOpenInfo(sitio)} />
+                </Popup>
+              )}
+            </Marker>
+          )}
+        />
         {/* Marcador del usuario */}
         {userLocation && (
           <>

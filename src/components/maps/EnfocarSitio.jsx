@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import { useMap } from "react-leaflet";
+import { ZOOM_SIN_AGRUPAR } from "./MarcadoresAgrupados";
 
-const ZOOM_SITIO = 16;
+/** Zoom al enfocar un sitio: suficiente para que su pin no quede dentro de una burbuja. */
+const ZOOM_SITIO = ZOOM_SIN_AGRUPAR;
 
 /**
  * Centra el mapa en un sitio. `enfoque` es { sitio, id }: el id cambia en cada
